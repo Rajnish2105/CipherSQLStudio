@@ -1,0 +1,171 @@
+@use "../../App.scss" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  height: 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-xl;
+  background: rgba($dark-surface, 0.2);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba($primary, 0.1);
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  animation: slide-in-from-top 0.5s $transition-base;
+
+  @media (max-width: 768px) {
+    padding: $spacing-md $spacing-md;
+    height: 4rem;
+  }
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(
+    135deg,
+    $secondary 0%,
+    $primary 50%,
+    $accent 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &::first-letter {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+
+    &::first-letter {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  gap: $spacing-lg;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    gap: $spacing-sm;
+  }
+
+  a {
+    position: relative;
+    color: black;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: $spacing-sm $spacing-md;
+    transition: all $transition-fast;
+    border-radius: $radius-md;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, $primary, $secondary);
+      transition: width $transition-base;
+    }
+
+    &:hover {
+      color: $text-primary;
+      background: rgba($primary, 0.1);
+      padding-bottom: calc($spacing-sm + 2px);
+      text-decoration: none;
+
+      &::after {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      font-size: 0.85rem;
+      padding: $spacing-xs $spacing-sm;
+    }
+  }
+}
+
+.btns {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    gap: $spacing-sm;
+  }
+
+  button {
+    padding: $spacing-sm $spacing-lg;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: $radius-lg;
+    cursor: pointer;
+    transition: all $transition-fast;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, $secondary, $primary);
+      transition: left $transition-base;
+      z-index: -1;
+    }
+
+    @media (max-width: 768px) {
+      padding: $spacing-xs $spacing-md;
+      font-size: 0.85rem;
+    }
+  }
+
+  button:nth-child(1) {
+    background: rgba($primary, 0.15);
+    color: $primary;
+    border: 2px solid $primary;
+
+    &:hover {
+      background: $primary;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba($primary, 0.4);
+    }
+  }
+
+  button:nth-child(2) {
+    background: linear-gradient(135deg, $primary, $secondary);
+    color: white;
+    box-shadow: 0 4px 20px rgba($primary, 0.3);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 35px rgba($primary, 0.5);
+    }
+  }
+}

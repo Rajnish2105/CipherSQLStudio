@@ -1,0 +1,14 @@
+@use "./App.scss" as *;
+
+.layout {
+  min-height: 100vh;
+  background: $dark-bg;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

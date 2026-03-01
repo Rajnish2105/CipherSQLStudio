@@ -1,0 +1,368 @@
+@use "../../App.scss" as *;
+
+.page {
+  padding: $spacing-lg $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  height: calc(100vh - 5rem);
+  overflow: hidden;
+
+  @media (max-width: 1024px) {
+    height: auto;
+    overflow: visible;
+    padding: $spacing-md;
+  }
+}
+
+.back {
+  background: none;
+  border: none;
+  color: $text-secondary;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  width: fit-content;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $secondary;
+  }
+}
+
+.layout {
+  display: flex;
+  gap: $spacing-lg;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    overflow: visible;
+  }
+}
+
+// ── Left Editor ───────────────────────────────────────────
+.editorPane {
+  flex: 0 0 70%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  overflow: hidden;
+  min-height: 0;
+
+  @media (max-width: 1024px) {
+    flex: none;
+  }
+}
+
+// Context tabs
+.contextTabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid rgba($primary, 0.15);
+}
+
+.tab,
+.tabActive {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  border-bottom: 2px solid transparent;
+  background: none;
+  letter-spacing: 0.3px;
+}
+
+.tab {
+  color: $text-secondary;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
+
+.tabActive {
+  color: $secondary;
+  border-bottom-color: $secondary;
+}
+
+.contextBox {
+  background: #0d1117;
+  border: 1px solid rgba($primary, 0.12);
+  border-radius: $radius-md;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.codeBlock {
+  padding: $spacing-md;
+  font-family: $font-family-mono;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #a9b1d6;
+  white-space: pre;
+  margin: 0;
+}
+
+// Editor area
+.editorLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editorHint {
+  font-size: 0.72rem;
+  color: rgba($text-secondary, 0.5);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.editorBox {
+  height: 320px;
+  background: #1e1e1e;
+  border: 1px solid rgba($primary, 0.15);
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  // Monaco adds its own scrollbars; clip cleanly
+  .monaco-editor {
+    border-radius: $radius-md;
+  }
+
+  @media (max-width: 1024px) {
+    height: 280px;
+  }
+}
+
+// Actions
+.editorActions {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+}
+
+.runBtn {
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, $primary, $secondary);
+  color: white;
+  border: none;
+  border-radius: $radius-md;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all $transition-fast;
+  box-shadow: 0 4px 16px rgba($primary, 0.3);
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba($primary, 0.45);
+  }
+}
+
+.clearBtn {
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  color: $text-secondary;
+  border: 1px solid rgba($primary, 0.25);
+  border-radius: $radius-md;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: rgba($danger, 0.5);
+    color: $danger;
+  }
+}
+
+// Results
+.results {
+  background: rgba($dark-surface, 0.5);
+  border: 1px solid rgba($success, 0.2);
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.resultsLabel {
+  padding: 0.5rem $spacing-md;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: $success;
+  background: rgba($success, 0.08);
+  border-bottom: 1px solid rgba($success, 0.15);
+}
+
+.resultsContent {
+  padding: $spacing-md;
+  font-family: $font-family-mono;
+  font-size: 0.83rem;
+  color: $text-secondary;
+  line-height: 1.7;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+// ── Right Info ────────────────────────────────────────────
+.infoPane {
+  flex: 0 0 30%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  background: rgba($dark-surface, 0.35);
+  border: 1px solid rgba($primary, 0.12);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  overflow-y: auto;
+
+  @media (max-width: 1024px) {
+    flex: none;
+  }
+}
+
+.infoBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.diffBadge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid;
+}
+
+.scoreBadge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $success;
+  background: rgba($success, 0.12);
+  border: 1px solid rgba($success, 0.3);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+.notAttempted {
+  font-size: 0.78rem;
+  color: $text-secondary;
+  opacity: 0.6;
+}
+
+.assignTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: $text-primary;
+  margin-bottom: 0;
+  line-height: 1.3;
+}
+
+.assignDesc {
+  font-size: 0.88rem;
+  color: $text-secondary;
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+.divider {
+  height: 1px;
+  background: rgba($primary, 0.12);
+}
+
+.questionLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $primary-light;
+}
+
+.question {
+  font-size: 0.92rem;
+  color: $text-primary;
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+// Hint
+.hintSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  flex: 1;
+}
+
+.hintHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hintTitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.hintBtn {
+  padding: 0.4rem 1rem;
+  background: rgba($accent, 0.12);
+  border: 1px solid rgba($accent, 0.35);
+  border-radius: $radius-md;
+  color: $accent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba($accent, 0.22);
+    transform: translateY(-1px);
+  }
+}
+
+.hintBox {
+  background: rgba($dark-surface, 0.6);
+  border: 1px solid rgba($accent, 0.1);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  flex: 1;
+  min-height: 100px;
+}
+
+.hintText {
+  font-size: 0.9rem;
+  color: $text-primary;
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+.hintPlaceholder {
+  font-size: 0.85rem;
+  color: rgba($text-secondary, 0.5);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+.loader {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-top: 3px solid gray;
+  border-radius: 50%;
+}

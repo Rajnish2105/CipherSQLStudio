@@ -1,0 +1,307 @@
+@use "../../App.scss" as *;
+
+.page {
+  color: $text-primary;
+}
+
+// Hero
+.hero {
+  position: relative;
+  padding: 5rem $spacing-2xl 4rem;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba($primary, 0.1);
+
+  @media (max-width: 768px) {
+    padding: 3rem $spacing-md 2.5rem;
+  }
+}
+
+.glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba($primary, 0.15), transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.heroInner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-lg;
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    background: linear-gradient(135deg, $primary, $secondary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: $text-secondary;
+    margin-bottom: 0;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: rgba($secondary, 0.12);
+  border: 1px solid rgba($secondary, 0.25);
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: $secondary;
+}
+
+// Story
+.section {
+  padding: 5rem $spacing-2xl;
+  border-bottom: 1px solid rgba($primary, 0.08);
+
+  @media (max-width: 768px) {
+    padding: 3rem $spacing-md;
+  }
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-2xl;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 2rem;
+    color: $text-primary;
+    margin-bottom: $spacing-lg;
+  }
+
+  p {
+    color: $text-secondary;
+    line-height: 1.8;
+    font-size: 0.98rem;
+    margin-bottom: $spacing-md;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.terminalCard {
+  background: #0d1117;
+  border: 1px solid rgba($primary, 0.2);
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba($primary, 0.06);
+}
+
+.terminalBar {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #161b22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminalCode {
+  padding: 1.25rem;
+  font-family: $font-family-mono;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: #a9b1d6;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 0;
+}
+
+// Team
+.teamSection {
+  padding: 5rem $spacing-2xl;
+  border-bottom: 1px solid rgba($primary, 0.08);
+
+  @media (max-width: 768px) {
+    padding: 3rem $spacing-md;
+  }
+}
+
+.centeredH2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: $text-primary;
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-lg;
+  max-width: 960px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+.teamCard {
+  background: rgba($dark-surface, 0.4);
+  border: 1px solid rgba($primary, 0.1);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $spacing-sm;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: rgba($primary, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary, $secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: $spacing-sm;
+}
+
+.memberName {
+  font-weight: 700;
+  font-size: 1rem;
+  color: $text-primary;
+}
+
+.memberRole {
+  font-size: 0.8rem;
+  color: $secondary;
+  font-weight: 600;
+}
+
+.memberBio {
+  font-size: 0.85rem;
+  color: $text-secondary;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+// FAQ
+.faqSection {
+  padding: 5rem $spacing-2xl;
+  border-bottom: 1px solid rgba($primary, 0.08);
+
+  @media (max-width: 768px) {
+    padding: 3rem $spacing-md;
+  }
+}
+
+.faqList {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.faqItem {
+  background: rgba($dark-surface, 0.35);
+  border: 1px solid rgba($primary, 0.1);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: rgba($primary, 0.25);
+  }
+}
+
+.faqQ {
+  font-weight: 700;
+  color: $text-primary;
+  font-size: 0.98rem;
+  margin-bottom: $spacing-sm;
+}
+
+.faqA {
+  font-size: 0.9rem;
+  color: $text-secondary;
+  line-height: 1.75;
+}
+
+// CTA
+.ctaSection {
+  padding: 5rem $spacing-2xl;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-lg;
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: $text-primary;
+    margin-bottom: 0;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 1.05rem;
+    margin-bottom: 0;
+  }
+}
+
+.ctaBtn {
+  padding: 0.85rem 2.5rem;
+  background: linear-gradient(135deg, $primary, $secondary);
+  color: white;
+  border: none;
+  border-radius: $radius-lg;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all $transition-fast;
+  box-shadow: 0 4px 20px rgba($primary, 0.35);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba($primary, 0.5);
+  }
+}

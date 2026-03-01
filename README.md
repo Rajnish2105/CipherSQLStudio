@@ -1,16 +1,69 @@
-# React + Vite
+# CipherSQLStudio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React + Vite application for practicing SQL queries with hints from an LLM.
 
-Currently, two official plugins are available:
+> **⚠️ Warning:** This project is currently under development. It has not been built for production yet. The instructions below will get the development server running, but some features may be incomplete.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Getting Started 🚀
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Install dependencies**
 
-## Expanding the ESLint configuration
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. **Run the development server**
+
+   ```bash
+   npm run dev
+   # or `npm start` if you have the script mapped in package.json
+   ```
+
+   The app will be available at http://localhost:3000 (or whichever port Vite assigns).
+
+3. **Build for production** (not implemented yet)
+
+   ```bash
+   npm run build
+   ```
+
+   _Note: the build command is included for future use but has not been tested or completed._
+
+## Project Workflow 📋
+
+The user journey through the application looks like this:
+
+1. **Landing Page (`/`)**
+   - The user arrives at the landing page and clicks **"Start Practicing"**.
+
+2. **Home Page (`/home`)**
+   - A table of available SQL chapters is displayed.
+   - The user selects a chapter by clicking on it.
+
+3. **Practice Page (`/sql/[id]`)**
+   - The selected chapter's exercise is loaded.
+   - When the user clicks **"No hint"**, a request is sent to the LLM to generate a hint. The hint is shown (not the full solution).
+   - When the user clicks **"Run"**, a SQL query is executed in one of two possible environments:
+     - **Browser sandbox:** each user gets an isolated in-memory SQL instance.
+     - **Cloud-hosted database:** queries run against a shared host with the session wrapped in a transaction/rollback so the underlying data never changes.
+
+### Workflow Diagram
+
+```
+[Landing Page] --click--> [Home Page (chapter list)]
+      |
+      v
+[Practice Page /sql/[id]] --No Hint--> [LLM request -> hint displayed]
+                         --Run Query--> [Sandbox or Cloud SQL -> results]
+```
+
+---
+
+## Notes & Future Work
+
+- The hint system relies on an LLM; ensure API keys/configuration are set in environment variables.
+- Database execution mode is still under consideration; choose between client-side sandbox or cloud SQL server.
+
+Feel free to modify or expand this documentation as development progresses.
